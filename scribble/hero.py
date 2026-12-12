@@ -9,7 +9,8 @@ from scribble.brush import BACK, DEEP, DIM, INK, LILAC, PURPLE, Brush
 
 WIDTH, HEIGHT = 640, 360
 FRAMES = 24
-FLOOR = 326
+FLOOR = 302
+BED = 348
 
 
 def season_of(day):
@@ -74,20 +75,21 @@ def frame(day, counts, total, index):
     brush = Brush(canvas, boil)
 
     things.moon(canvas, brush, 598, 40, 22, moon_age(day))
-    things.cloud(brush, 552, 108, index in (15, 16, 18), phase)
+    things.cloud(brush, 558, 100, index in (15, 16, 18), phase)
     brush.line([(286, FLOOR + 1), (380, FLOOR), (460, FLOOR + 2), (560, FLOOR), (642, FLOOR + 1)], INK, 3)
-    peak = max(counts)
-    for i, count in enumerate(counts):
-        sway = round(math.sin(phase * math.tau + i * 0.7) * 2)
-        things.flower(brush, 300 + i * 12, FLOOR + 1, count, peak, sway, i)
     things.desk(brush, 374, FLOOR, phase)
     person(image, brush, 466, phase, season, index in (9, 10))
     things.fox(brush, 550, FLOOR - 1, round(math.sin(phase * math.tau * 2) * 2))
     for offset, color in ((0.0, LILAC), (0.5, INK)):
         lift = (phase + offset) % 1
-        things.note(brush, 580 + offset * 30 + math.sin(lift * math.tau) * 5, 262 - lift * 44, color)
+        things.note(brush, 580 + offset * 30 + math.sin(lift * math.tau) * 5, 238 - lift * 44, color)
     things.chest(brush, 602, FLOOR - 1)
 
+    brush.line([(292, BED + 1), (380, BED), (460, BED + 2), (560, BED), (636, BED + 1)], DEEP, 3)
+    peak = max(counts)
+    for i, count in enumerate(counts):
+        sway = round(math.sin(phase * math.tau + i * 0.7) * 2)
+        things.flower(brush, 300 + i * 12, BED, count, peak, sway, i)
     weather(brush, season, phase)
 
     font.draw(canvas, "AKIS", 32, 32, INK, 11, PURPLE)
